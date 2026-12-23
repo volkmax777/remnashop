@@ -89,7 +89,18 @@ def test_manifest_uses_the_app_icon() -> None:
     manifest = appearance_manifest(AppearanceTarget.CABINET, settings)
 
     assert manifest["icons"] == [
-        {"src": f"/api/appearance/cabinet/app-icon?v={_V}", "sizes": "any", "type": "image/png"}
+        {
+            "src": f"/api/appearance/cabinet/app-icon?v={_V}",
+            "sizes": "any",
+            "type": "image/png",
+            "purpose": "any",
+        },
+        {
+            "src": f"/api/appearance/cabinet/app-icon?v={_V}",
+            "sizes": "any",
+            "type": "image/png",
+            "purpose": "maskable",
+        },
     ]
     assert "background_color" not in manifest
 

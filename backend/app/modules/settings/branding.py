@@ -66,13 +66,18 @@ def appearance_manifest(
         manifest["background_color"] = _DEFAULT_COLOR
         manifest["icons"] = _DEFAULT_ICONS
     else:
-        # one icon: iOS picks a sized icon over an uploaded "any" one listed with it
+        src = _image_path(target, AppearanceImageKind.APP_ICON, settings)
+        # one upload serves both roles; a single "any maskable" entry is
+        # discouraged, and Android crops the maskable copy into its adaptive
+        # shape instead of framing the icon on a white background
         manifest["icons"] = [
             {
-                "src": _image_path(target, AppearanceImageKind.APP_ICON, settings),
+                "src": src,
                 "sizes": "any",
                 "type": settings.app_icon_content_type,
+                "purpose": purpose,
             }
+            for purpose in ("any", "maskable")
         ]
     return manifest
 
